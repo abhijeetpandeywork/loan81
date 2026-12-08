@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once __DIR__ . '/../api/db.php';
+require_once __DIR__ . '/../api/settings_helper.php';
 
 // Authentication PIN (Client PIN)
 $correct_pin = '9999997775';
@@ -46,6 +47,26 @@ if ($is_logged_in && isset($_POST['ajax_action']) && $_POST['ajax_action'] === '
     }
     exit;
 }
+
+// AJAX Endpoint: Save SEO, AEO, GEO & Meta Pixel Settings
+if ($is_logged_in && isset($_POST['ajax_action']) && $_POST['ajax_action'] === 'save_seo_settings') {
+    header('Content-Type: application/json');
+    $payloadRaw = $_POST['settings_json'] ?? '';
+    $payload = json_decode($payloadRaw, true);
+    if (!is_array($payload)) {
+        echo json_encode(['success' => false, 'message' => 'Invalid settings payload']);
+        exit;
+    }
+    try {
+        $saved = loan81_save_settings($pdo ?? null, $payload);
+        echo json_encode(['success' => true, 'message' => 'SEO, AEO, GEO & Meta Pixel settings saved and synced!', 'settings' => $saved]);
+    } catch (Exception $e) {
+        echo json_encode(['success' => false, 'message' => 'Save error: ' . $e->getMessage()]);
+    }
+    exit;
+}
+
+$site_settings = $is_logged_in ? loan81_get_settings($pdo ?? null) : [];
 
 // CSV Export
 if ($is_logged_in && isset($_GET['export']) && $_GET['export'] === 'csv') {
@@ -598,6 +619,170 @@ if ($is_logged_in && $pdo) {
     }
     .toast.show { transform: translateY(0); opacity: 1; }
 
+    /* Admin Module Tabs & SEO/AEO/GEO/Pixel Manager */
+    .admin-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: var(--surface-white);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+    .admin-tab-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+    .admin-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: #f1f5f9;
+      color: var(--primary-navy);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .admin-tab-btn:hover { background: #e2e8f0; }
+    .admin-tab-btn.active {
+      background: linear-gradient(135deg, var(--primary-navy), var(--primary-blue));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(14, 41, 84, 0.2);
+    }
+    .pixel-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+    .pixel-status-pill.off {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+    .admin-tab-pane { display: none; }
+    .admin-tab-pane.active { display: block; }
+
+    .seo-card {
+      background: var(--surface-white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .seo-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .seo-card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary-navy);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .seo-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .seo-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .seo-field { display: flex; flex-direction: column; gap: 6px; }
+    .seo-field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-navy);
+    }
+    .seo-field input, .seo-field textarea, .seo-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      background: #fafcfe;
+    }
+    .seo-field input:focus, .seo-field textarea:focus, .seo-field select:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(23, 106, 184, 0.12);
+    }
+    .seo-hint { font-size: 0.75rem; color: var(--text-muted); }
+    .seo-toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--primary-navy);
+      cursor: pointer;
+    }
+    .seo-toggle-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--teal-accent); cursor: pointer; }
+    .faq-item-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .page-seo-box {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fcfdff;
+    }
+    .page-seo-badge {
+      display: inline-block;
+      background: #e0edff;
+      color: var(--primary-blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .seo-save-bar {
+      position: sticky;
+      bottom: 16px;
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow-lg);
+      z-index: 90;
+    }
+    @media (max-width: 900px) {
+      .seo-grid-2, .seo-grid-3 { grid-template-columns: 1fr; }
+    }
+
     /* Responsive */
     @media (max-width: 1100px) {
       .filter-grid {
@@ -666,7 +851,35 @@ if ($is_logged_in && $pdo) {
         </form>
       </div>
     <?php else: ?>
+      <?php
+        $tr = $site_settings['tracking'] ?? [];
+        $geo = $site_settings['geo'] ?? [];
+        $aeo = $site_settings['aeo'] ?? [];
+        $pagesSeo = $site_settings['pages'] ?? [];
+        $pixelActive = !empty($tr['meta_pixel_enabled']) && !empty($tr['meta_pixel_id']);
+      ?>
 
+      <!-- ADMIN NAVIGATION TABS -->
+      <div class="admin-tabs">
+        <div class="admin-tab-buttons">
+          <button type="button" class="admin-tab-btn active" id="btnTabLeads" onclick="switchAdminTab('leads')">
+            <i class="fa-solid fa-users-viewfinder"></i> Leads CRM (<?= count($leads) ?>)
+          </button>
+          <button type="button" class="admin-tab-btn" id="btnTabSeo" onclick="switchAdminTab('seo')">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> SEO, AEO, GEO &amp; Meta Pixel
+          </button>
+        </div>
+        <div class="pixel-status-pill <?= $pixelActive ? '' : 'off' ?>" id="pixelStatusBadge">
+          <i class="fa-solid fa-circle" style="font-size: 0.5rem;"></i>
+          <?php if ($pixelActive): ?>
+            Meta Pixel Active (<?= htmlspecialchars($tr['meta_pixel_id']) ?>)
+          <?php else: ?>
+            Meta Pixel Disabled
+          <?php endif; ?>
+        </div>
+      </div>
+
+      <div id="tabLeads" class="admin-tab-pane active">
       <!-- 1. EXECUTIVE KPI SUMMARY METRICS -->
       <div class="metrics-grid">
         <div class="metric-card">
@@ -923,6 +1136,245 @@ if ($is_logged_in && $pdo) {
           </table>
         </div>
       </div>
+      </div><!-- /#tabLeads -->
+
+      <!-- SEO, AEO, GEO & META PIXEL MANAGER -->
+      <div id="tabSeo" class="admin-tab-pane">
+        <form id="seoSettingsForm" onsubmit="saveSeoSettings(event)">
+          <!-- 1. META PIXEL & TRACKING -->
+          <div class="seo-card">
+            <div class="seo-card-header">
+              <div class="seo-card-title">
+                <i class="fa-brands fa-meta" style="color: #1877F2;"></i> Meta Pixel &amp; Conversion Tracking
+              </div>
+              <span class="badge" style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
+                Auto-injected on all 7 pages + Lead &amp; Contact Events
+              </span>
+            </div>
+            <div class="seo-grid-2">
+              <div class="seo-field">
+                <label for="meta_pixel_id">Meta Pixel ID</label>
+                <input type="text" id="meta_pixel_id" value="<?= htmlspecialchars($tr['meta_pixel_id'] ?? '2213000439630978') ?>" placeholder="e.g. 2213000439630978">
+                <span class="seo-hint">Fires PageView on every page, Lead on enquiry submit, and Contact on Call/WhatsApp clicks.</span>
+              </div>
+              <div class="seo-field">
+                <label>Meta Pixel Status</label>
+                <label class="seo-toggle-row">
+                  <input type="checkbox" id="meta_pixel_enabled" <?= !empty($tr['meta_pixel_enabled']) ? 'checked' : '' ?>>
+                  <span>Enable Meta Pixel across Loan81 website</span>
+                </label>
+              </div>
+              <div class="seo-field">
+                <label for="ga4_id">Google Analytics 4 / Google Ads Tag ID (Optional)</label>
+                <input type="text" id="ga4_id" value="<?= htmlspecialchars($tr['ga4_id'] ?? '') ?>" placeholder="G-XXXXXXXXXX or AW-XXXXXXXXXX">
+              </div>
+              <div class="seo-field">
+                <label for="gsc_verification">Google Search Console Verification Code</label>
+                <input type="text" id="gsc_verification" value="<?= htmlspecialchars($tr['gsc_verification'] ?? '') ?>" placeholder="Verification meta content token">
+              </div>
+              <div class="seo-field" style="grid-column: 1 / -1;">
+                <label for="custom_head_code">Custom Head Verification / Tracking Scripts (Optional)</label>
+                <textarea id="custom_head_code" rows="3" placeholder="Paste any additional head verification meta tags or tracking snippets..."><?= htmlspecialchars($tr['custom_head_code'] ?? '') ?></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. GEO & LOCAL BUSINESS ENTITY -->
+          <div class="seo-card">
+            <div class="seo-card-header">
+              <div class="seo-card-title">
+                <i class="fa-solid fa-location-dot" style="color: var(--teal-dark);"></i> GEO &amp; LocalBusiness Entity (Delhi NCR / India)
+              </div>
+              <span class="badge" style="background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;">
+                Geo Meta Tags + FinancialService JSON-LD
+              </span>
+            </div>
+            <div class="seo-grid-3">
+              <div class="seo-field">
+                <label for="geo_brand_name">Brand Name</label>
+                <input type="text" id="geo_brand_name" value="<?= htmlspecialchars($geo['brand_name'] ?? 'Loan81') ?>">
+              </div>
+              <div class="seo-field">
+                <label for="geo_tagline">Tagline</label>
+                <input type="text" id="geo_tagline" value="<?= htmlspecialchars($geo['tagline'] ?? '') ?>">
+              </div>
+              <div class="seo-field">
+                <label for="geo_base_url">Canonical Base URL</label>
+                <input type="url" id="geo_base_url" value="<?= htmlspecialchars($geo['base_url'] ?? 'https://loan81.com') ?>">
+              </div>
+              <div class="seo-field">
+                <label for="geo_phone">Official Phone / WhatsApp</label>
+                <input type="text" id="geo_phone" value="<?= htmlspecialchars($geo['phone'] ?? '+91 8368250300') ?>">
+              </div>
+              <div class="seo-field">
+                <label for="geo_email">Official Email</label>
+                <input type="email" id="geo_email" value="<?= htmlspecialchars($geo['email'] ?? 'loan81.info@gmail.com') ?>">
+              </div>
+              <div class="seo-field">
+                <label for="geo_opening_hours">Business Hours (Schema)</label>
+                <input type="text" id="geo_opening_hours" value="<?= htmlspecialchars($geo['opening_hours'] ?? 'Mo-Sa 09:30-19:30') ?>">
+              </div>
+              <div class="seo-field">
+                <label for="geo_street">Street Address</label>
+                <input type="text" id="geo_street" value="<?= htmlspecialchars($geo['street_address'] ?? 'Dwarka Mor') ?>">
+              </div>
+              <div class="seo-field">
+                <label for="geo_city">City</label>
+                <input type="text" id="geo_city" value="<?= htmlspecialchars($geo['city'] ?? 'New Delhi') ?>">
+              </div>
+              <div class="seo-field">
+                <label for="geo_state">State</label>
+                <input type="text" id="geo_state" value="<?= htmlspecialchars($geo['state'] ?? 'Delhi') ?>">
+              </div>
+              <div class="seo-field">
+                <label for="geo_postal">Postal Code</label>
+                <input type="text" id="geo_postal" value="<?= htmlspecialchars($geo['postal_code'] ?? '110059') ?>">
+              </div>
+              <div class="seo-field">
+                <label for="geo_lat">Latitude</label>
+                <input type="text" id="geo_lat" value="<?= htmlspecialchars($geo['latitude'] ?? '28.6193') ?>">
+              </div>
+              <div class="seo-field">
+                <label for="geo_lng">Longitude</label>
+                <input type="text" id="geo_lng" value="<?= htmlspecialchars($geo['longitude'] ?? '77.0333') ?>">
+              </div>
+              <div class="seo-field" style="grid-column: 1 / -1;">
+                <label for="geo_area_served">Service Areas (Comma-separated for GEO Schema)</label>
+                <input type="text" id="geo_area_served" value="<?= htmlspecialchars($geo['area_served'] ?? '') ?>">
+              </div>
+              <div class="seo-field">
+                <label for="geo_og_image">Default Social Share (OG) Image URL</label>
+                <input type="url" id="geo_og_image" value="<?= htmlspecialchars($geo['og_image'] ?? '') ?>">
+              </div>
+              <div class="seo-field">
+                <label for="geo_instagram">Instagram URL</label>
+                <input type="url" id="geo_instagram" value="<?= htmlspecialchars($geo['instagram_url'] ?? '') ?>">
+              </div>
+              <div class="seo-field">
+                <label for="geo_facebook">Facebook URL</label>
+                <input type="url" id="geo_facebook" value="<?= htmlspecialchars($geo['facebook_url'] ?? '') ?>">
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. AEO & AI ANSWER ENGINES -->
+          <div class="seo-card">
+            <div class="seo-card-header">
+              <div class="seo-card-title">
+                <i class="fa-solid fa-robot" style="color: #7c3aed;"></i> AEO (Answer Engine Optimization) &amp; AI Discovery
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href="../robots.txt" target="_blank" class="btn btn-subtle btn-sm"><i class="fa-solid fa-file-lines"></i> robots.txt</a>
+                <a href="../sitemap.xml" target="_blank" class="btn btn-subtle btn-sm"><i class="fa-solid fa-sitemap"></i> sitemap.xml</a>
+                <a href="../llms.txt" target="_blank" class="btn btn-subtle btn-sm"><i class="fa-solid fa-brain"></i> llms.txt</a>
+              </div>
+            </div>
+            <div class="seo-grid-3" style="margin-bottom: 16px;">
+              <label class="seo-toggle-row">
+                <input type="checkbox" id="aeo_local_schema" <?= !empty($aeo['enable_local_business_schema']) ? 'checked' : '' ?>>
+                <span>FinancialService / LocalBusiness Schema</span>
+              </label>
+              <label class="seo-toggle-row">
+                <input type="checkbox" id="aeo_faq_schema" <?= !empty($aeo['enable_faq_schema']) ? 'checked' : '' ?>>
+                <span>FAQPage Schema (Home &amp; Services)</span>
+              </label>
+              <label class="seo-toggle-row">
+                <input type="checkbox" id="aeo_howto_schema" <?= !empty($aeo['enable_howto_schema']) ? 'checked' : '' ?>>
+                <span>HowTo Application Schema (Home)</span>
+              </label>
+            </div>
+            <div class="seo-field" style="margin-bottom: 18px;">
+              <label for="aeo_llms_summary">AI / LLM Brand Summary (Used in llms.txt &amp; Entity Description)</label>
+              <textarea id="aeo_llms_summary" rows="3"><?= htmlspecialchars($aeo['llms_summary'] ?? '') ?></textarea>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+              <strong style="font-size: 0.9rem; color: var(--primary-navy);">AEO Structured FAQs (Rendered into FAQPage JSON-LD &amp; llms.txt)</strong>
+              <button type="button" class="btn btn-subtle btn-sm" onclick="addFaqItem()">
+                <i class="fa-solid fa-plus"></i> Add FAQ
+              </button>
+            </div>
+            <div id="faqListContainer">
+              <?php foreach (($aeo['faqs'] ?? []) as $idx => $faq): ?>
+                <div class="faq-item-box">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary-blue);">FAQ #<?= $idx + 1 ?></span>
+                    <button type="button" class="btn btn-sm" style="background: #fee2e2; color: #b91c1c;" onclick="removeFaqItem(this)">
+                      <i class="fa-solid fa-trash"></i> Remove
+                    </button>
+                  </div>
+                  <div class="seo-field" style="margin-bottom: 8px;">
+                    <label>Question</label>
+                    <input type="text" class="faq-q" value="<?= htmlspecialchars($faq['q'] ?? '') ?>">
+                  </div>
+                  <div class="seo-field">
+                    <label>Direct Answer</label>
+                    <textarea class="faq-a" rows="2"><?= htmlspecialchars($faq['a'] ?? '') ?></textarea>
+                  </div>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          </div>
+
+          <!-- 4. PER-PAGE SEO METADATA -->
+          <div class="seo-card">
+            <div class="seo-card-header">
+              <div class="seo-card-title">
+                <i class="fa-solid fa-magnifying-glass-chart" style="color: var(--primary-blue);"></i> Per-Page SEO Titles, Descriptions &amp; Keywords
+              </div>
+            </div>
+            <?php
+              $pageLabels = [
+                'index' => 'Homepage (/)',
+                'about' => 'About Us (/about.html)',
+                'services' => 'Loan Products & Services (/services.html)',
+                'calculator' => 'EMI Calculator (/calculator.html)',
+                'contact' => 'Contact Us (/contact.html)',
+                'privacy-policy' => 'Privacy Policy (/privacy-policy.html)',
+                'terms-conditions' => 'Terms & Conditions (/terms-conditions.html)',
+              ];
+              foreach ($pageLabels as $pKey => $pLabel):
+                $pData = $pagesSeo[$pKey] ?? [];
+            ?>
+              <div class="page-seo-box" data-page-key="<?= htmlspecialchars($pKey) ?>">
+                <span class="page-seo-badge"><?= htmlspecialchars($pLabel) ?></span>
+                <div class="seo-grid-2">
+                  <div class="seo-field">
+                    <label>Meta Title</label>
+                    <input type="text" class="page-title" value="<?= htmlspecialchars($pData['title'] ?? '') ?>">
+                  </div>
+                  <div class="seo-field">
+                    <label>Robots Directive</label>
+                    <select class="page-robots">
+                      <option value="index, follow" <?= ($pData['robots'] ?? 'index, follow') === 'index, follow' ? 'selected' : '' ?>>index, follow (Recommended)</option>
+                      <option value="noindex, follow" <?= ($pData['robots'] ?? '') === 'noindex, follow' ? 'selected' : '' ?>>noindex, follow</option>
+                      <option value="noindex, nofollow" <?= ($pData['robots'] ?? '') === 'noindex, nofollow' ? 'selected' : '' ?>>noindex, nofollow</option>
+                    </select>
+                  </div>
+                  <div class="seo-field">
+                    <label>Meta Description</label>
+                    <textarea class="page-desc" rows="2"><?= htmlspecialchars($pData['description'] ?? '') ?></textarea>
+                  </div>
+                  <div class="seo-field">
+                    <label>Meta Keywords</label>
+                    <textarea class="page-keywords" rows="2"><?= htmlspecialchars($pData['keywords'] ?? '') ?></textarea>
+                  </div>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+
+          <div class="seo-save-bar">
+            <div style="font-size: 0.85rem; color: #cbd5e1;">
+              <i class="fa-solid fa-circle-info" style="color: var(--teal-accent);"></i>
+              Saving updates database settings and regenerates <strong>robots.txt</strong>, <strong>sitemap.xml</strong> &amp; <strong>llms.txt</strong>.
+            </div>
+            <button type="submit" id="saveSeoBtn" class="btn btn-green" style="padding: 10px 22px; font-size: 0.92rem;">
+              <i class="fa-solid fa-floppy-disk"></i> Save &amp; Sync All SEO / Pixel Settings
+            </button>
+          </div>
+        </form>
+      </div><!-- /#tabSeo -->
 
       <!-- 4. SLIDE-OVER DRAWER FOR 360° LEAD DETAILS -->
       <div id="drawerOverlay" class="drawer-overlay" onclick="closeLeadDrawer();"></div>
@@ -1376,6 +1828,151 @@ if ($is_logged_in && $pdo) {
         closeLeadDrawer();
       }
     });
+
+    // Admin Tab Switcher
+    function switchAdminTab(tab) {
+      const tabLeads = document.getElementById('tabLeads');
+      const tabSeo = document.getElementById('tabSeo');
+      const btnLeads = document.getElementById('btnTabLeads');
+      const btnSeo = document.getElementById('btnTabSeo');
+      if (!tabLeads || !tabSeo) return;
+
+      if (tab === 'seo') {
+        tabLeads.classList.remove('active');
+        tabSeo.classList.add('active');
+        btnLeads.classList.remove('active');
+        btnSeo.classList.add('active');
+      } else {
+        tabSeo.classList.remove('active');
+        tabLeads.classList.add('active');
+        btnSeo.classList.remove('active');
+        btnLeads.classList.add('active');
+      }
+    }
+
+    function addFaqItem() {
+      const container = document.getElementById('faqListContainer');
+      const count = container.querySelectorAll('.faq-item-box').length + 1;
+      const box = document.createElement('div');
+      box.className = 'faq-item-box';
+      box.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary-blue);">FAQ #${count}</span>
+          <button type="button" class="btn btn-sm" style="background: #fee2e2; color: #b91c1c;" onclick="removeFaqItem(this)">
+            <i class="fa-solid fa-trash"></i> Remove
+          </button>
+        </div>
+        <div class="seo-field" style="margin-bottom: 8px;">
+          <label>Question</label>
+          <input type="text" class="faq-q" placeholder="Enter question...">
+        </div>
+        <div class="seo-field">
+          <label>Direct Answer</label>
+          <textarea class="faq-a" rows="2" placeholder="Enter concise answer..."></textarea>
+        </div>
+      `;
+      container.appendChild(box);
+    }
+
+    function removeFaqItem(btn) {
+      const box = btn.closest('.faq-item-box');
+      if (box) box.remove();
+    }
+
+    function saveSeoSettings(e) {
+      e.preventDefault();
+      const saveBtn = document.getElementById('saveSeoBtn');
+      const origHtml = saveBtn.innerHTML;
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving & Syncing...';
+
+      const faqs = [];
+      document.querySelectorAll('#faqListContainer .faq-item-box').forEach(box => {
+        const q = box.querySelector('.faq-q').value.trim();
+        const a = box.querySelector('.faq-a').value.trim();
+        if (q && a) faqs.push({ q, a });
+      });
+
+      const pages = {};
+      document.querySelectorAll('.page-seo-box').forEach(box => {
+        const key = box.getAttribute('data-page-key');
+        pages[key] = {
+          title: box.querySelector('.page-title').value.trim(),
+          robots: box.querySelector('.page-robots').value,
+          description: box.querySelector('.page-desc').value.trim(),
+          keywords: box.querySelector('.page-keywords').value.trim(),
+        };
+      });
+
+      const pixelId = document.getElementById('meta_pixel_id').value.trim();
+      const pixelEnabled = document.getElementById('meta_pixel_enabled').checked;
+
+      const payload = {
+        tracking: {
+          meta_pixel_id: pixelId,
+          meta_pixel_enabled: pixelEnabled,
+          ga4_id: document.getElementById('ga4_id').value.trim(),
+          gsc_verification: document.getElementById('gsc_verification').value.trim(),
+          custom_head_code: document.getElementById('custom_head_code').value,
+        },
+        geo: {
+          brand_name: document.getElementById('geo_brand_name').value.trim(),
+          tagline: document.getElementById('geo_tagline').value.trim(),
+          base_url: document.getElementById('geo_base_url').value.trim(),
+          phone: document.getElementById('geo_phone').value.trim(),
+          email: document.getElementById('geo_email').value.trim(),
+          opening_hours: document.getElementById('geo_opening_hours').value.trim(),
+          street_address: document.getElementById('geo_street').value.trim(),
+          city: document.getElementById('geo_city').value.trim(),
+          state: document.getElementById('geo_state').value.trim(),
+          postal_code: document.getElementById('geo_postal').value.trim(),
+          country: 'IN',
+          latitude: document.getElementById('geo_lat').value.trim(),
+          longitude: document.getElementById('geo_lng').value.trim(),
+          area_served: document.getElementById('geo_area_served').value.trim(),
+          og_image: document.getElementById('geo_og_image').value.trim(),
+          instagram_url: document.getElementById('geo_instagram').value.trim(),
+          facebook_url: document.getElementById('geo_facebook').value.trim(),
+        },
+        aeo: {
+          enable_local_business_schema: document.getElementById('aeo_local_schema').checked,
+          enable_faq_schema: document.getElementById('aeo_faq_schema').checked,
+          enable_howto_schema: document.getElementById('aeo_howto_schema').checked,
+          llms_summary: document.getElementById('aeo_llms_summary').value.trim(),
+          faqs: faqs,
+        },
+        pages: pages,
+      };
+
+      const formData = new FormData();
+      formData.append('ajax_action', 'save_seo_settings');
+      formData.append('settings_json', JSON.stringify(payload));
+
+      fetch('index.php', { method: 'POST', body: formData })
+        .then(r => r.json())
+        .then(res => {
+          if (res.success) {
+            const badge = document.getElementById('pixelStatusBadge');
+            if (badge) {
+              if (pixelEnabled && pixelId) {
+                badge.classList.remove('off');
+                badge.innerHTML = `<i class="fa-solid fa-circle" style="font-size: 0.5rem;"></i> Meta Pixel Active (${pixelId})`;
+              } else {
+                badge.classList.add('off');
+                badge.innerHTML = `<i class="fa-solid fa-circle" style="font-size: 0.5rem;"></i> Meta Pixel Disabled`;
+              }
+            }
+            showToast(res.message || 'Settings saved & synced!');
+          } else {
+            alert(res.message || 'Failed to save settings.');
+          }
+        })
+        .catch(() => alert('Network error while saving settings.'))
+        .finally(() => {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = origHtml;
+        });
+    }
   </script>
 </body>
 </html>

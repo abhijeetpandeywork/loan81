@@ -11,7 +11,22 @@ document.addEventListener('DOMContentLoaded', () => {
   initDocsTabs();
   initLeadModal();
   initFormSubmissions();
+  initPixelContactTracking();
 });
+
+function initPixelContactTracking() {
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="tel:"], a[href*="wa.me"]');
+    if (link && typeof fbq === 'function') {
+      try {
+        const isWhatsApp = link.href.includes('wa.me');
+        fbq('track', 'Contact', {
+          content_name: isWhatsApp ? 'WhatsApp Advisor Click' : 'Phone Call Click'
+        });
+      } catch (err) {}
+    }
+  });
+}
 
 /* ==========================================================================
    1. MOBILE MENU & HEADER SCROLL
@@ -588,6 +603,18 @@ function initFormSubmissions() {
 }
 
 function handleLeadSuccess(data) {
+  // Fire Meta Pixel Lead conversion event if active
+  if (typeof fbq === 'function') {
+    try {
+      fbq('track', 'Lead', {
+        content_name: data.loanType || data.loan_type || 'Loan Inquiry',
+        content_category: 'Loan Advisory',
+        value: Number(data.amount) || 0,
+        currency: 'INR'
+      });
+    } catch (e) {}
+  }
+
   // Asynchronously send lead to database
   try {
     fetch('api/submit_lead.php', {

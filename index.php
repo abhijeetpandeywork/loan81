@@ -1,6 +1,7 @@
 <?php
 /**
  * Loan81 Gateway Entry Point
- * Serves the primary website layout
+ * Serves the primary website layout with dynamic SEO, AEO, GEO & Meta Pixel
  */
-include_once __DIR__ . '/index.html';
+require_once __DIR__ . '/api/page_renderer.php';
+render_loan81_page('index');
