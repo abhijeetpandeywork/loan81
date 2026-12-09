@@ -11,22 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDocsTabs();
   initLeadModal();
   initFormSubmissions();
-  initPixelContactTracking();
 });
-
-function initPixelContactTracking() {
-  document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href^="tel:"], a[href*="wa.me"]');
-    if (link && typeof fbq === 'function') {
-      try {
-        const isWhatsApp = link.href.includes('wa.me');
-        fbq('track', 'Contact', {
-          content_name: isWhatsApp ? 'WhatsApp Advisor Click' : 'Phone Call Click'
-        });
-      } catch (err) {}
-    }
-  });
-}
 
 /* ==========================================================================
    1. MOBILE MENU & HEADER SCROLL
@@ -587,6 +572,11 @@ function initFormSubmissions() {
       const cibil = document.getElementById('contactCibil') ? document.getElementById('contactCibil').value : '';
       const message = document.getElementById('contactMessage') ? document.getElementById('contactMessage').value.trim() : '';
 
+      if (!phone || phone.replace(/\D/g, '').length < 10) {
+        alert('Please enter a valid 10-digit mobile number.');
+        return;
+      }
+
       handleLeadSuccess({
         source: 'Contact Page Inquiry',
         name: name,
@@ -602,31 +592,38 @@ function initFormSubmissions() {
   }
 }
 
-function handleLeadSuccess(data) {
-  // Fire Meta Pixel Lead conversion event if active
-  if (typeof fbq === 'function') {
-    try {
-      fbq('track', 'Lead', {
-        content_name: data.loanType || data.loan_type || 'Loan Inquiry',
-        content_category: 'Loan Advisory',
-        value: Number(data.amount) || 0,
-        currency: 'INR'
-      });
-    } catch (e) {}
-  }
-
-  // Asynchronously send lead to database
+async function handleLeadSuccess(data) {
+  let savedResp = null;
   try {
-    fetch('api/submit_lead.php', {
+    const res = await fetch('api/submit_lead.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
-    })
-    .then(res => res.json())
-    .then(resp => console.log('Lead saved to DB:', resp))
-    .catch(err => console.log('Lead sync noted:', err));
+    });
+    savedResp = await res.json();
+    console.log('Lead saved to DB:', savedResp);
   } catch (e) {
-    // Graceful fallback
+    console.log('Lead sync error:', e);
+    alert('Unable to submit your enquiry right now. Please try again or call +91 8368250300.');
+    return;
+  }
+
+  if (!savedResp || !savedResp.success) {
+    alert((savedResp && savedResp.message) || 'Submission failed. Please check your details and try again.');
+    return;
+  }
+
+  // Fire Meta Pixel Lead event ONLY after verified successful form entry
+  if (typeof fbq === 'function') {
+    try {
+      const eventOpts = savedResp.lead_id ? { eventID: 'lead_' + savedResp.lead_id } : undefined;
+      fbq('track', 'Lead', {
+        content_name: data.loanType || data.loan_type || 'Loan Inquiry',
+        content_category: data.source || 'Loan Advisory',
+        value: Number(data.amount) || 0,
+        currency: 'INR'
+      }, eventOpts);
+    } catch (e) {}
   }
 
   // Display confirmation alert or toast

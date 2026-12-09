@@ -1148,14 +1148,14 @@ if ($is_logged_in && $pdo) {
                 <i class="fa-brands fa-meta" style="color: #1877F2;"></i> Meta Pixel &amp; Conversion Tracking
               </div>
               <span class="badge" style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
-                Auto-injected on all 7 pages + Lead &amp; Contact Events
+                Auto-injected on all 7 pages + Verified Lead Form Event Only
               </span>
             </div>
             <div class="seo-grid-2">
               <div class="seo-field">
                 <label for="meta_pixel_id">Meta Pixel ID</label>
                 <input type="text" id="meta_pixel_id" value="<?= htmlspecialchars($tr['meta_pixel_id'] ?? '2213000439630978') ?>" placeholder="e.g. 2213000439630978">
-                <span class="seo-hint">Fires PageView on every page, Lead on enquiry submit, and Contact on Call/WhatsApp clicks.</span>
+                <span class="seo-hint">Fires PageView on page load and Lead strictly upon verified successful form submission (no link-click events).</span>
               </div>
               <div class="seo-field">
                 <label>Meta Pixel Status</label>
