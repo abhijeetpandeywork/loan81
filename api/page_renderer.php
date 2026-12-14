@@ -125,7 +125,7 @@ function render_loan81_page(string $page): void {
             'logo' => $ogImage,
             'image' => $ogImage,
             'description' => $aeo['llms_summary'] ?? $description,
-            'telephone' => $geo['phone'] ?? '+91 8368250300',
+            'telephone' => $geo['phone'] ?? '+91 8766354399',
             'email' => $geo['email'] ?? 'loan81.info@gmail.com',
             'address' => [
                 '@type' => 'PostalAddress',

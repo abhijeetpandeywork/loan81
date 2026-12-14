@@ -604,7 +604,7 @@ async function handleLeadSuccess(data) {
     console.log('Lead saved to DB:', savedResp);
   } catch (e) {
     console.log('Lead sync error:', e);
-    alert('Unable to submit your enquiry right now. Please try again or call +91 8368250300.');
+    alert('Unable to submit your enquiry right now. Please try again or call +91 8766354399.');
     return;
   }
 
@@ -647,7 +647,7 @@ async function handleLeadSuccess(data) {
       `• City: ${data.city || 'Delhi NCR'}\n` +
       `• My Contact: ${data.phone}\n\nPlease share the best bank offers and eligibility.`
     );
-    window.open(`https://wa.me/918368250300?text=${waText}`, '_blank');
+    window.open(`https://wa.me/918766354399?text=${waText}`, '_blank');
   }
 }
 

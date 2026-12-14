@@ -18,7 +18,7 @@ function loan81_default_settings(): array {
             'brand_name' => 'Loan81',
             'tagline' => 'Making Your Loan Journey Simpler',
             'base_url' => 'https://loan81.com',
-            'phone' => '+91 8368250300',
+            'phone' => '+91 8766354399',
             'email' => 'loan81.info@gmail.com',
             'street_address' => 'Dwarka Mor',
             'city' => 'New Delhi',
@@ -61,7 +61,7 @@ function loan81_default_settings(): array {
                 ],
                 [
                     'q' => 'How can I contact a Loan81 advisor directly?',
-                    'a' => 'You can call or WhatsApp our official advisor helpline at +91 8368250300 or email loan81.info@gmail.com for free eligibility guidance.'
+                    'a' => 'You can call or WhatsApp our official advisor helpline at +91 8766354399 or email loan81.info@gmail.com for free eligibility guidance.'
                 ]
             ]
         ],
@@ -92,8 +92,8 @@ function loan81_default_settings(): array {
             ],
             'contact' => [
                 'title' => 'Contact Us | Loan81 - Dwarka Mor, New Delhi',
-                'description' => 'Get in touch with Loan81 loan advisory team in Dwarka Mor, New Delhi. Call +91 8368250300 or email loan81.info@gmail.com for personalized loan guidance.',
-                'keywords' => 'contact Loan81, Loan81 phone number 8368250300, Dwarka Mor New Delhi loan advisor',
+                'description' => 'Get in touch with Loan81 loan advisory team in Dwarka Mor, New Delhi. Call +91 8766354399 or email loan81.info@gmail.com for personalized loan guidance.',
+                'keywords' => 'contact Loan81, Loan81 phone number 8766354399, Dwarka Mor New Delhi loan advisor',
                 'robots' => 'index, follow',
             ],
             'privacy-policy' => [

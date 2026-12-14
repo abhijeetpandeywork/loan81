@@ -1204,7 +1204,7 @@ if ($is_logged_in && $pdo) {
               </div>
               <div class="seo-field">
                 <label for="geo_phone">Official Phone / WhatsApp</label>
-                <input type="text" id="geo_phone" value="<?= htmlspecialchars($geo['phone'] ?? '+91 8368250300') ?>">
+                <input type="text" id="geo_phone" value="<?= htmlspecialchars($geo['phone'] ?? '+91 8766354399') ?>">
               </div>
               <div class="seo-field">
                 <label for="geo_email">Official Email</label>
