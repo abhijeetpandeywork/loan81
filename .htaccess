@@ -12,7 +12,7 @@ RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Route public HTML pages through PHP SEO/AEO/GEO/Meta Pixel renderer
-RewriteRule ^(index|about|services|calculator|contact|privacy-policy|terms-conditions)\.html$ render.php?page=$1 [L,QSA]
+RewriteRule ^(index|about|services|calculator|contact|privacy-policy|terms-conditions|personal-loan|business-loan|home-loan|loan-against-property|debt-consolidation|construction-finance)\.html$ render.php?page=$1 [L,QSA]
 </IfModule>
 
 # Security & Cache Control Headers

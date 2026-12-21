@@ -13,6 +13,12 @@ function render_loan81_page(string $page): void {
         'contact',
         'privacy-policy',
         'terms-conditions',
+        'personal-loan',
+        'business-loan',
+        'home-loan',
+        'loan-against-property',
+        'debt-consolidation',
+        'construction-finance',
     ];
 
     if (!in_array($page, $allowedPages, true)) {
@@ -162,6 +168,12 @@ function render_loan81_page(string $page): void {
             'contact' => 'Contact Us',
             'privacy-policy' => 'Privacy Policy',
             'terms-conditions' => 'Terms & Conditions',
+            'personal-loan' => 'Personal Loan',
+            'business-loan' => 'Business & MSME Loan',
+            'home-loan' => 'Home Loan',
+            'loan-against-property' => 'Loan Against Property',
+            'debt-consolidation' => 'Debt Consolidation',
+            'construction-finance' => 'Construction Finance',
         ];
         $schemas[] = [
             '@context' => 'https://schema.org',

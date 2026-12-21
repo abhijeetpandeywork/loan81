@@ -947,6 +947,7 @@ if ($is_logged_in && $pdo) {
               <option value="Home Loan">Home Loan</option>
               <option value="Loan Against Property">Loan Against Property (LAP)</option>
               <option value="Debt Consolidation">Debt Consolidation</option>
+              <option value="Construction Finance">Construction Finance</option>
             </select>
           </div>
 
@@ -1332,6 +1333,12 @@ if ($is_logged_in && $pdo) {
                 'contact' => 'Contact Us (/contact.html)',
                 'privacy-policy' => 'Privacy Policy (/privacy-policy.html)',
                 'terms-conditions' => 'Terms & Conditions (/terms-conditions.html)',
+                'personal-loan' => 'Personal Loan (/personal-loan.html)',
+                'business-loan' => 'Business Loan (/business-loan.html)',
+                'home-loan' => 'Home Loan (/home-loan.html)',
+                'loan-against-property' => 'Loan Against Property (/loan-against-property.html)',
+                'debt-consolidation' => 'Debt Consolidation (/debt-consolidation.html)',
+                'construction-finance' => 'Construction Finance (/construction-finance.html)',
               ];
               foreach ($pageLabels as $pKey => $pLabel):
                 $pData = $pagesSeo[$pKey] ?? [];

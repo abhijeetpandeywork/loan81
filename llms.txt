@@ -16,7 +16,13 @@
 
 ## Primary Pages
 - [Home](https://loan81.com/): Overview, instant eligibility enquiry form, CIBIL-friendly loan matching, and process steps.
-- [Loan Products & Services](https://loan81.com/services.html): Personal Loans, Business Loans, Home Loans, Loan Against Property, and Debt Consolidation.
+- [Loan Products & Services](https://loan81.com/services.html): Overview of all loan advisory products.
+- [Personal Loan](https://loan81.com/personal-loan.html): Unsecured Personal Loans ₹50,000 to ₹40 Lakhs, ROI 10.49%–21% p.a.
+- [Business & MSME Loan](https://loan81.com/business-loan.html): Collateral-free Business Loans ₹2 Lakhs to ₹1 Crore, ROI 12.5%–22% p.a.
+- [Home Loan](https://loan81.com/home-loan.html): Residential purchase & self-construction ₹10 Lakhs to ₹10 Crores, ROI from 8.40% p.a.
+- [Loan Against Property (LAP)](https://loan81.com/loan-against-property.html): Mortgage loans ₹25 Lakhs to ₹15 Crores, ROI 9.15%–12.5% p.a.
+- [Debt Consolidation](https://loan81.com/debt-consolidation.html): Merge credit card & personal loan EMIs up to ₹50 Lakhs.
+- [Construction Finance](https://loan81.com/construction-finance.html): Builder & developer project finance ₹1 Crore to ₹50 Crore across all colonies of Delhi NCR via NBFC banks, ROI 11%–18% p.a.
 - [Loan & EMI Calculator](https://loan81.com/calculator.html): Interactive monthly EMI, interest, and repayment estimator.
 - [About Loan81](https://loan81.com/about.html): Mission, advisory transparency, and lender comparison approach.
 - [Contact Us](https://loan81.com/contact.html): Direct advisor helpline, WhatsApp support, and Dwarka Mor office details.

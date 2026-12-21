@@ -108,6 +108,42 @@ function loan81_default_settings(): array {
                 'keywords' => 'Loan81 terms and conditions, loan advisory disclaimer',
                 'robots' => 'index, follow',
             ],
+            'personal-loan' => [
+                'title' => 'Personal Loan Advisory | Instant Unsecured Loans - Loan81',
+                'description' => 'Apply for Personal Loans from ₹50,000 to ₹40 Lakhs across 20+ banks & NBFCs via Loan81. Compare ROI starting 10.49% p.a. and 24-48 hr disbursal.',
+                'keywords' => 'personal loan delhi, instant personal loan, unsecured loan, Loan81 personal loan',
+                'robots' => 'index, follow',
+            ],
+            'business-loan' => [
+                'title' => 'Business & MSME Loans | Unsecured Capital up to ₹1 Crore - Loan81',
+                'description' => 'Collateral-free Business & MSME Loans from ₹2 Lakhs to ₹1 Crore via Loan81. Compare ROI 12.5%-22% p.a. based on GST turnover and ITR.',
+                'keywords' => 'business loan delhi ncr, MSME loan, working capital loan, collateral free business loan',
+                'robots' => 'index, follow',
+            ],
+            'home-loan' => [
+                'title' => 'Home Loans & Plot Construction | Rates from 8.40% p.a. - Loan81',
+                'description' => 'Compare Home Loans from ₹10 Lakhs to ₹10 Crores across top banks via Loan81. Floating rates starting 8.40% p.a., up to 30 years tenure.',
+                'keywords' => 'home loan delhi ncr, housing loan, home loan balance transfer, Loan81 home loan',
+                'robots' => 'index, follow',
+            ],
+            'loan-against-property' => [
+                'title' => 'Loan Against Property (LAP) | Mortgage Loans up to ₹15 Cr - Loan81',
+                'description' => 'Unlock high-value capital from ₹25 Lakhs to ₹15 Crores with Loan Against Property (LAP) via Loan81. ROI 9.15%-12.5% p.a., tenure up to 15 years.',
+                'keywords' => 'loan against property, LAP delhi ncr, mortgage loan, commercial property loan',
+                'robots' => 'index, follow',
+            ],
+            'debt-consolidation' => [
+                'title' => 'Debt Consolidation & Balance Transfer | Cut EMIs up to 40% - Loan81',
+                'description' => 'Merge multiple high-interest credit card bills and personal loans into a single low-EMI loan up to ₹50 Lakhs via Loan81.',
+                'keywords' => 'debt consolidation India, credit card balance transfer, merge personal loans',
+                'robots' => 'index, follow',
+            ],
+            'construction-finance' => [
+                'title' => 'Construction Finance for Builders & Developers | ₹1 Cr – ₹50 Cr - Loan81',
+                'description' => 'Construction Finance from ₹1 Crore to ₹50 Crore for Builders & Developers across all colonies of Delhi NCR. ROI 11%-18% p.a. through trusted NBFC banks.',
+                'keywords' => 'construction finance Delhi NCR, builder floor finance, project finance builders, NBFC construction loan, land plus construction finance',
+                'robots' => 'index, follow',
+            ],
         ],
     ];
 }
@@ -231,6 +267,12 @@ TXT;
     $pageConfig = [
         'index' => ['path' => '/', 'freq' => 'daily', 'prio' => '1.0'],
         'services' => ['path' => '/services.html', 'freq' => 'weekly', 'prio' => '0.9'],
+        'personal-loan' => ['path' => '/personal-loan.html', 'freq' => 'weekly', 'prio' => '0.9'],
+        'business-loan' => ['path' => '/business-loan.html', 'freq' => 'weekly', 'prio' => '0.9'],
+        'home-loan' => ['path' => '/home-loan.html', 'freq' => 'weekly', 'prio' => '0.9'],
+        'loan-against-property' => ['path' => '/loan-against-property.html', 'freq' => 'weekly', 'prio' => '0.9'],
+        'debt-consolidation' => ['path' => '/debt-consolidation.html', 'freq' => 'weekly', 'prio' => '0.85'],
+        'construction-finance' => ['path' => '/construction-finance.html', 'freq' => 'weekly', 'prio' => '0.95'],
         'calculator' => ['path' => '/calculator.html', 'freq' => 'weekly', 'prio' => '0.8'],
         'about' => ['path' => '/about.html', 'freq' => 'monthly', 'prio' => '0.8'],
         'contact' => ['path' => '/contact.html', 'freq' => 'monthly', 'prio' => '0.8'],
