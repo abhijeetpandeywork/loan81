@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css?v=3.0">
+  <link rel="stylesheet" href="css/style.css?v=3.7">
 </head>
 <body>
 
@@ -52,7 +52,41 @@
         <nav class="nav-menu">
           <a href="index.html" class="nav-link">Home</a>
           <a href="about.html" class="nav-link">About Us</a>
-          <a href="services.html" class="nav-link">Loan Products</a>
+                    <div class="nav-dropdown">
+            <a href="services.html" class="nav-link nav-dropdown-toggle">
+              Loan Products <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i>
+            </a>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href="personal-loan.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-user-shield"></i>
+                <div><strong>Personal Loan</strong><span>Up to ₹40 Lakhs • 10.49%+</span></div>
+              </a>
+              <a href="business-loan.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-briefcase"></i>
+                <div><strong>Business &amp; MSME Loan</strong><span>Up to ₹1 Crore • Unsecured</span></div>
+              </a>
+              <a href="home-loan.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-house-chimney"></i>
+                <div><strong>Home Loan</strong><span>From 8.40% p.a. • 30 Yrs</span></div>
+              </a>
+              <a href="loan-against-property.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-building"></i>
+                <div><strong>Loan Against Property</strong><span>Up to ₹15 Cr • 9.15%+</span></div>
+              </a>
+              <a href="debt-consolidation.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-credit-card"></i>
+                <div><strong>Debt Consolidation</strong><span>Save up to 40% on EMIs</span></div>
+              </a>
+              <a href="construction-finance.html" class="nav-dropdown-item featured">
+                <i class="fa-solid fa-helmet-safety"></i>
+                <div><strong>Construction Finance <em class="nav-new-pill">NEW</em></strong><span>₹1–50 Cr • 11%–18% NBFC</span></div>
+              </a>
+              <div class="nav-dropdown-divider"></div>
+              <a href="services.html" class="nav-dropdown-all">
+                View All Loan Products <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
           <a href="calculator.html" class="nav-link">EMI Calculator</a>
           <a href="contact.html" class="nav-link">Contact Us</a>
         </nav>
@@ -372,6 +406,6 @@
   </div>
 
   <!-- Master JavaScript -->
-  <script src="js/main.js?v=3.3"></script>
+  <script src="js/main.js?v=3.7"></script>
 </body>
 </html>

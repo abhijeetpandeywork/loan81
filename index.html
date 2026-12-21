@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=3.5">
+  <link rel="stylesheet" href="css/style.css?v=3.7">
 </head>
 <body>
 
@@ -78,7 +78,41 @@
         <nav class="nav-menu">
           <a href="index.html" class="nav-link active">Home</a>
           <a href="about.html" class="nav-link">About Us</a>
-          <a href="services.html" class="nav-link">Loan Products</a>
+                    <div class="nav-dropdown">
+            <a href="services.html" class="nav-link nav-dropdown-toggle">
+              Loan Products <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i>
+            </a>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href="personal-loan.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-user-shield"></i>
+                <div><strong>Personal Loan</strong><span>Up to ₹40 Lakhs • 10.49%+</span></div>
+              </a>
+              <a href="business-loan.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-briefcase"></i>
+                <div><strong>Business &amp; MSME Loan</strong><span>Up to ₹1 Crore • Unsecured</span></div>
+              </a>
+              <a href="home-loan.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-house-chimney"></i>
+                <div><strong>Home Loan</strong><span>From 8.40% p.a. • 30 Yrs</span></div>
+              </a>
+              <a href="loan-against-property.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-building"></i>
+                <div><strong>Loan Against Property</strong><span>Up to ₹15 Cr • 9.15%+</span></div>
+              </a>
+              <a href="debt-consolidation.html" class="nav-dropdown-item">
+                <i class="fa-solid fa-credit-card"></i>
+                <div><strong>Debt Consolidation</strong><span>Save up to 40% on EMIs</span></div>
+              </a>
+              <a href="construction-finance.html" class="nav-dropdown-item featured">
+                <i class="fa-solid fa-helmet-safety"></i>
+                <div><strong>Construction Finance <em class="nav-new-pill">NEW</em></strong><span>₹1–50 Cr • 11%–18% NBFC</span></div>
+              </a>
+              <div class="nav-dropdown-divider"></div>
+              <a href="services.html" class="nav-dropdown-all">
+                View All Loan Products <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
           <a href="calculator.html" class="nav-link">EMI Calculator</a>
           <a href="#how-it-works" class="nav-link">How It Works</a>
           <a href="contact.html" class="nav-link">Contact Us</a>
@@ -525,7 +559,10 @@
           </ul>
           <div class="product-card-footer">
             <div class="product-rate-badge">ROI Starts: <span>10.49% p.a.</span></div>
-            <button class="btn btn-primary btn-sm open-lead-modal" data-loan-type="Personal Loan">Apply Now</button>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <a href="personal-loan.html" class="btn btn-secondary btn-sm">Details</a>
+              <button class="btn btn-primary btn-sm open-lead-modal" data-loan-type="Personal Loan">Apply Now</button>
+            </div>
           </div>
         </div>
 
@@ -543,7 +580,10 @@
           </ul>
           <div class="product-card-footer">
             <div class="product-rate-badge">ROI Starts: <span>12.5% p.a.</span></div>
-            <button class="btn btn-primary btn-sm open-lead-modal" data-loan-type="Business Loan">Apply Now</button>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <a href="business-loan.html" class="btn btn-secondary btn-sm">Details</a>
+              <button class="btn btn-primary btn-sm open-lead-modal" data-loan-type="Business Loan">Apply Now</button>
+            </div>
           </div>
         </div>
 
@@ -561,7 +601,10 @@
           </ul>
           <div class="product-card-footer">
             <div class="product-rate-badge">ROI Starts: <span>8.40% p.a.</span></div>
-            <button class="btn btn-primary btn-sm open-lead-modal" data-loan-type="Home Loan">Apply Now</button>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <a href="home-loan.html" class="btn btn-secondary btn-sm">Details</a>
+              <button class="btn btn-primary btn-sm open-lead-modal" data-loan-type="Home Loan">Apply Now</button>
+            </div>
           </div>
         </div>
 
@@ -579,7 +622,10 @@
           </ul>
           <div class="product-card-footer">
             <div class="product-rate-badge">ROI Starts: <span>9.15% p.a.</span></div>
-            <button class="btn btn-primary btn-sm open-lead-modal" data-loan-type="Loan Against Property">Apply Now</button>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <a href="loan-against-property.html" class="btn btn-secondary btn-sm">Details</a>
+              <button class="btn btn-primary btn-sm open-lead-modal" data-loan-type="Loan Against Property">Apply Now</button>
+            </div>
           </div>
         </div>
 
@@ -597,7 +643,10 @@
           </ul>
           <div class="product-card-footer">
             <div class="product-rate-badge">Savings: <span>Up to 40% EMI</span></div>
-            <button class="btn btn-primary btn-sm open-lead-modal" data-loan-type="Debt Consolidation">Apply Now</button>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <a href="debt-consolidation.html" class="btn btn-secondary btn-sm">Details</a>
+              <button class="btn btn-primary btn-sm open-lead-modal" data-loan-type="Debt Consolidation">Apply Now</button>
+            </div>
           </div>
         </div>
 
@@ -617,6 +666,27 @@
             <div class="product-rate-badge">Disbursal: <span>Same / Next Day</span></div>
             <button class="btn btn-primary btn-sm open-lead-modal" data-loan-type="Short Term Loan">Apply Now</button>
           </div>
+        </div>
+      </div>
+
+      <!-- Featured Builder & Developer Banner: Construction Finance -->
+      <div style="margin-top: 28px; background: linear-gradient(135deg, #071833 0%, #0E2954 60%, #176AB8 100%); color: #fff; border-radius: 18px; padding: 28px 30px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; box-shadow: 0 14px 36px rgba(14, 41, 84, 0.16);">
+        <div style="max-width: 680px;">
+          <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(4, 195, 152, 0.2); border: 1px solid rgba(4, 195, 152, 0.45); color: #5eead4; font-size: 0.76rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;">
+            <i class="fa-solid fa-helmet-safety"></i> NEW • BUILDERS &amp; DEVELOPERS • DELHI NCR
+          </span>
+          <h3 style="color: #fff; font-size: 1.45rem; margin-bottom: 8px;">Construction Finance (₹1 Crore to ₹50 Crore)</h3>
+          <p style="color: #cbd5e1; margin: 0; font-size: 0.94rem; line-height: 1.6;">
+            Flexible funding via trusted <strong>NBFC Banks</strong> at <strong>11% – 18% p.a. ROI</strong> across <strong>all colonies of Delhi NCR</strong> for Builder Floors, Residential Flats, Commercial Projects, Plotted Developments, Hotels &amp; JV Projects.
+          </p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="construction-finance.html" class="btn btn-secondary" style="background: #fff; color: #0E2954;">
+            Explore Construction Finance <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <button type="button" class="btn btn-primary open-lead-modal" data-loan-type="Construction Finance" style="background: #04C398; border-color: #04C398;">
+            Apply Now
+          </button>
         </div>
       </div>
     </div>
@@ -1708,6 +1778,6 @@
   </div>
 
   <!-- Master JavaScript -->
-  <script src="js/main.js?v=3.2"></script>
+  <script src="js/main.js?v=3.7"></script>
 </body>
 </html>
