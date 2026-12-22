@@ -462,6 +462,7 @@ function initFormSubmissions() {
       e.preventDefault();
       const loanType = document.getElementById('heroLoanType') ? document.getElementById('heroLoanType').value : 'Personal Loan';
       const amount = document.getElementById('heroLoanAmountSlider') ? document.getElementById('heroLoanAmountSlider').value : '500000';
+      const name = document.getElementById('heroFullName') ? document.getElementById('heroFullName').value.trim() : '';
       const phone = document.getElementById('heroPhone') ? document.getElementById('heroPhone').value.trim() : '';
       const cibil = document.getElementById('heroCibil') ? document.getElementById('heroCibil').value : '750+';
       const city = document.getElementById('heroCity') ? document.getElementById('heroCity').value.trim() : '';
@@ -473,6 +474,7 @@ function initFormSubmissions() {
 
       handleLeadSuccess({
         source: 'Hero Quick Form',
+        name: name,
         loan_type: loanType,
         loanType: loanType,
         amount: amount,
