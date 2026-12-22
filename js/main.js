@@ -638,9 +638,11 @@ async function handleLeadSuccess(data) {
   // Direct option to continue on WhatsApp
   const proceedToWhatsApp = confirm("Would you like to connect immediately with our senior advisor on WhatsApp for instant approval assistance?");
   if (proceedToWhatsApp) {
+    const nameText = data.name ? `• Name: ${data.name}\n` : '';
     const cibilText = data.cibil_score ? `• CIBIL Score: ${data.cibil_score}\n` : '';
     const waText = encodeURIComponent(
       `Hello Loan81! I need assistance with a loan.\n\n` +
+      nameText +
       `• Loan Type: ${data.loanType || 'General Loan'}\n` +
       `• Required Amount: ₹${data.amount ? formatIndianCurrency(data.amount) : 'Discuss on call'}\n` +
       cibilText +
